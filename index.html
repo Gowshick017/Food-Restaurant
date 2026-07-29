@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Restaurant</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <div class="logo">
+        <i class="fa-solid fa-utensils"></i>
+        Food Restaurant
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+    <div class="cart">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <span id="cart">0</span>
+
+    </div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Delicious Food<br>Delivered Fresh</h1>
+
+        <p>
+            Taste the best burgers, pizzas, biryanis,
+            desserts and drinks made with fresh ingredients.
+        </p>
+
+        <a href="#menu" class="btn">
+            Explore Menu
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= SEARCH ================= -->
+
+<section class="search-section">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search Food..."
+        onkeyup="searchFood()">
+
+</section>
+
+<!-- ================= FILTER ================= -->
+
+<section class="filter">
+
+<button onclick="filterFood('all')">All</button>
+
+<button onclick="filterFood('Fast Food')">
+Fast Food
+</button>
+
+<button onclick="filterFood('Main Course')">
+Main Course
+</button>
+
+<button onclick="filterFood('Drinks')">
+Drinks
+</button>
+
+<button onclick="filterFood('Dessert')">
+Dessert
+</button>
+
+</section>
+
+<!-- ================= MENU ================= -->
+
+<section class="menu" id="menu">
+
+<!-- Burger -->
+
+<div class="food-card" data-category="Fast Food">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+
+<h3>Burger</h3>
+
+<p>Juicy grilled burger with cheese.</p>
+
+<h4>₹120</h4>
+
+<button onclick="addCart('Burger')">
+Add To Cart
+</button>
+
+</div>
+
+<!-- Pizza -->
+
+<div class="food-card" data-category="Fast Food">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+
+<h3>Pizza</h3>
+
+<p>Cheesy Italian Pizza.</p>
+
+<h4>₹250</h4>
+
+<button onclick="addCart('Pizza')">
+Add To Cart
+</button>
+
+</div>
+
+<!-- Pasta -->
+
+<div class="food-card" data-category="Main Course">
+
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600" alt="Pasta">
+
+<h3>Pasta</h3>
+
+<p>Creamy white sauce pasta.</p>
+
+<h4>₹180</h4>
+
+<button onclick="addCart('Pasta')">
+Add To Cart
+</button>
+
+</div>
+
+<!-- Sandwich -->
+
+<div class="food-card" data-category="Fast Food">
+
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600" alt="Sandwich">
+
+<h3>Sandwich</h3>
+
+<p>Fresh vegetable sandwich.</p>
+
+<h4>₹90</h4>
+
+<button onclick="addCart('Sandwich')">
+Add To Cart
+</button>
+
+</div>
+
+<!-- Fried Rice -->
+
+<div class="food-card" data-category="Main Course">
+
+<img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600" alt="Fried Rice">
+
+<h3>Fried Rice</h3>
+
+<p>Spicy vegetable fried rice.</p>
+
+<h4>₹170</h4>
+
+<button onclick="addCart('Fried Rice')">
+Add To Cart
+</button>
+
+</div>
+
+<!-- Chicken Biryani -->
+
+<div class="food-card" data-category="Main Course">
+
+<img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600" alt="Chicken Biryani">
+
+<h3>Chicken Biryani</h3>
+
+<p>Traditional dum biryani.</p>
+
+<h4>₹220</h4>
+
+<button onclick="addCart('Chicken Biryani')">
+Add To Cart
+</button>
+
+</div>
+
+<!-- Juice -->
+
+<div class="food-card" data-category="Drinks">
+
+<img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600" alt="Juice">
+
+<h3>Orange Juice</h3>
+
+<p>Fresh fruit juice.</p>
+
+<h4>₹80</h4>
+
+<button onclick="addCart('Orange Juice')">
+Add To Cart
+</button>
+
+</div>
+
+<!-- Ice Cream -->
+
+<div class="food-card" data-category="Dessert">
+
+<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Ice Cream">
+
+<h3>Ice Cream</h3>
+
+<p>Vanilla Ice Cream.</p>
+
+<h4>₹70</h4>
+
+<button onclick="addCart('Ice Cream')">
+Add To Cart
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+<h2>About Us</h2>
+
+<p>
+
+Welcome to Food Restaurant!
+
+We prepare fresh, delicious food using quality ingredients.
+Our mission is to serve tasty meals with excellent customer service.
+
+</p>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+<h2>Contact</h2>
+
+<p>
+
+📍 Chennai, Tamil Nadu
+
+</p>
+
+<p>
+
+📞 +91 9876543210
+
+</p>
+
+<p>
+
+✉ foodrestaurant@gmail.com
+
+</p>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>
+
+© 2026 Food Restaurant | All Rights Reserved
+
+</p>
+
+</footer>
+
+<!-- JavaScript -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
